@@ -15,7 +15,6 @@ fn main() {
         Err(_) => println!("[FAIL] DNS cannot find google.com"),
     }
     let first = "google.com:443".to_socket_addrs().ok().and_then(|mut list| list.next());
-    println!("First address: {:?}", first);
     match first {
         Some(site) => match TcpStream::connect_timeout(&site, Duration::from_secs(3)) {
             Ok(_) => println!("[OK] Can connect to google.com"),
