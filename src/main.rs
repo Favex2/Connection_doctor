@@ -16,4 +16,8 @@ fn main() {
     }
         let first = "google.com:443".to_socket_addrs().ok().and_then(|mut list| list.next());
     println!("First address: {:?}", first);
+        if let Some(site) = first {
+        let site_result = TcpStream::connect_timeout(&site, Duration::from_secs(3));
+        println!("Website result: {:?}", site_result);
+    }
 }
