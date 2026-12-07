@@ -3,7 +3,7 @@ use std::time::Duration;
 
 fn main() {
     println!("Connection Doctor v0.1");
-        let router: SocketAddr = "172.24.0.1:80".parse().unwrap();
+        let router: SocketAddr = "172.24.0.1:53".parse().unwrap();
     let router_result = TcpStream::connect_timeout(&router, Duration::from_secs(3));
     println!("Router result: {:?}", router_result);
     let address: SocketAddr = "1.1.1.1:53".parse().unwrap();
