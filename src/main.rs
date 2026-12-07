@@ -3,8 +3,7 @@ use std::net::ToSocketAddrs;
 use std::time::Duration;
 
 fn main() {
-    println!("Connection Doctor v0.1");
-
+        println!("Connection Doctor v0.2");
     let address: SocketAddr = "1.1.1.1:53".parse().unwrap();
     let internet_ok = TcpStream::connect_timeout(&address, Duration::from_secs(3)).is_ok();
     if internet_ok {
