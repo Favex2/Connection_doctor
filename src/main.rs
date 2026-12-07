@@ -14,4 +14,6 @@ fn main() {
         Ok(_) => println!("[OK] DNS can find google.com"),
         Err(_) => println!("[FAIL] DNS cannot find google.com"),
     }
+        let first = "google.com:443".to_socket_addrs().ok().and_then(|mut list| list.next());
+    println!("First address: {:?}", first);
 }
