@@ -14,10 +14,13 @@ fn main() {
         Ok(_) => println!("[OK] DNS can find google.com"),
         Err(_) => println!("[FAIL] DNS cannot find google.com"),
     }
-        let first = "google.com:443".to_socket_addrs().ok().and_then(|mut list| list.next());
+    let first = "google.com:443".to_socket_addrs().ok().and_then(|mut list| list.next());
     println!("First address: {:?}", first);
-        if let Some(site) = first {
-        let site_result = TcpStream::connect_timeout(&site, Duration::from_secs(3));
-        println!("Website result: {:?}", site_result);
+    match first {
+        Some(site) => match TcpStream::connect_timeout(&site, Duration::from_secs(3)) {
+            Ok(_) => println!("[OK] Can connect to google.com"),
+            Err(_) => println!("[FAIL] Cannot connect to google.com"),
+        },
+        None => println!("[FAIL] Cannot check google.com: DNS gave no address"),
     }
 }
