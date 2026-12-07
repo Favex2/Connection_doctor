@@ -30,4 +30,15 @@ fn main() {
     } else {
         println!("[FAIL] Cannot connect to google.com");
     }
+
+    println!();
+    if !internet_ok {
+        println!("Diagnosis: your connection to the internet is broken. Check your Wi-Fi or router.");
+    } else if !dns_ok {
+        println!("Diagnosis: the internet works, but DNS does not. Try another DNS server.");
+    } else if !website_ok {
+        println!("Diagnosis: the internet and DNS work, but the website cannot be reached. It may be blocked.");
+    } else {
+        println!("Diagnosis: everything works.");
+    }
 }
