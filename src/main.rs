@@ -3,13 +3,17 @@ use std::net::ToSocketAddrs;
 use std::time::Duration;
 
 fn main() {
-        println!("Connection Doctor v0.2");
-    let address: SocketAddr = "1.1.1.1:53".parse().unwrap();
-    let internet_ok = TcpStream::connect_timeout(&address, Duration::from_secs(3)).is_ok();
+    println!("Connection Doctor v0.2");
+
+        let doors = ["1.1.1.1:54", "1.1.1.1:443", "8.8.8.8:53"];
+    let internet_ok = doors.iter().any(|door| {
+        let address: SocketAddr = door.parse().unwrap();
+        TcpStream::connect_timeout(&address, Duration::from_secs(3)).is_ok()
+    });
     if internet_ok {
-        println!("[OK] Connection to 1.1.1.1 works");
+        println!("[OK] Connection to the internet works");
     } else {
-        println!("[FAIL] Cannot reach 1.1.1.1");
+        println!("[FAIL] Cannot reach the internet (tried 3 addresses)");
     }
 
     let first = "google.com:443".to_socket_addrs().ok().and_then(|mut list| list.next());
