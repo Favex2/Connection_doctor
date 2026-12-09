@@ -4,8 +4,7 @@ use std::time::Duration;
 
 fn main() {
     println!("Connection Doctor v0.2");
-
-        let doors = ["1.1.1.1:54", "1.1.1.1:443", "8.8.8.8:53"];
+    let doors = ["1.1.1.1:53", "1.1.1.1:443", "8.8.8.8:53"];
     let internet_ok = doors.iter().any(|door| {
         let address: SocketAddr = door.parse().unwrap();
         TcpStream::connect_timeout(&address, Duration::from_secs(3)).is_ok()
