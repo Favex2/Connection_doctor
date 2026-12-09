@@ -1,51 +1,79 @@
-use std::net::{SocketAddr, TcpStream};
-use std::net::ToSocketAddrs;
+use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
 use std::time::Duration;
 
+const VERSION: &str = "0.3";
+const DOORS: [&str; 3] = ["1.1.1.1:53", "1.1.1.1:443", "8.8.8.8:53"];
+
+fn can_connect(address: &SocketAddr) -> bool {
+    TcpStream::connect_timeout(address, Duration::from_secs(3)).is_ok()
+}
+
+fn print_result(ok: bool, good: &str, bad: &str) {
+    if ok {
+        println!("[OK] {}", good);
+    } else {
+        println!("[FAIL] {}", bad);
+    }
+}
+
+fn diagnosis(internet_ok: bool, dns_ok: bool, website_ok: bool, site: &str) -> String {
+    if !internet_ok {
+        "your connection to the internet is broken. Check your Wi-Fi or router.".to_string()
+    } else if !dns_ok {
+        "the internet works, but DNS does not. Try another DNS server.".to_string()
+    } else if !website_ok {
+        format!("the internet and DNS work, but {} cannot be reached. It may be blocked.", site)
+    } else {
+        "everything works.".to_string()
+    }
+}
+
+fn print_help() {
+    println!("Connection Doctor v{}", VERSION);
+    println!("Finds out where your internet connection is broken.");
+    println!();
+    println!("Usage: connection_doctor [WEBSITE]");
+    println!();
+    println!("  WEBSITE   the site to check, for example github.com");
+    println!("            (default: google.com)");
+    println!("  --help    show this text");
+}
+
 fn main() {
-    println!("Connection Doctor v0.3");
-
     let args: Vec<String> = std::env::args().collect();
-    let site_name = args.get(1).map(|s| s.as_str()).unwrap_or("google.com");
-    let site_address = format!("{}:443", site_name);
-
-    let doors = ["1.1.1.1:53", "1.1.1.1:443", "8.8.8.8:53"];
-    let internet_ok = doors.iter().any(|door| {
-        let address: SocketAddr = door.parse().unwrap();
-        TcpStream::connect_timeout(&address, Duration::from_secs(3)).is_ok()
-    });
-    if internet_ok {
-        println!("[OK] Connection to the internet works");
-    } else {
-        println!("[FAIL] Cannot reach the internet (tried 3 addresses)");
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        print_help();
+        return;
     }
+    let site = args.get(1).map(|s| s.as_str()).unwrap_or("google.com");
 
-    let first = site_address.to_socket_addrs().ok().and_then(|mut list| list.next());
+    println!("Connection Doctor v{}", VERSION);
+
+    let internet_ok = DOORS
+        .iter()
+        .any(|door| can_connect(&door.parse::<SocketAddr>().unwrap()));
+    print_result(
+        internet_ok,
+        "Connection to the internet works",
+        "Cannot reach the internet (tried 3 addresses)",
+    );
+
+    let target = format!("{}:443", site);
+    let first = target.to_socket_addrs().ok().and_then(|mut list| list.next());
     let dns_ok = first.is_some();
-    if dns_ok {
-        println!("[OK] DNS can find {}", site_name);
-    } else {
-        println!("[FAIL] DNS cannot find {}", site_name);
-    }
+    print_result(
+        dns_ok,
+        &format!("DNS can find {}", site),
+        &format!("DNS cannot find {}", site),
+    );
 
-    let website_ok = match first {
-        Some(site) => TcpStream::connect_timeout(&site, Duration::from_secs(3)).is_ok(),
-        None => false,
-    };
-    if website_ok {
-        println!("[OK] Can connect to {}", site_name);
-    } else {
-        println!("[FAIL] Cannot connect to {}", site_name);
-    }
+    let website_ok = first.is_some_and(|address| can_connect(&address));
+    print_result(
+        website_ok,
+        &format!("Can connect to {}", site),
+        &format!("Cannot connect to {}", site),
+    );
 
     println!();
-    if !internet_ok {
-        println!("Diagnosis: your connection to the internet is broken. Check your Wi-Fi or router.");
-    } else if !dns_ok {
-        println!("Diagnosis: the internet works, but DNS does not. Try another DNS server.");
-    } else if !website_ok {
-        println!("Diagnosis: the internet and DNS work, but {} cannot be reached. It may be blocked.", site_name);
-    } else {
-        println!("Diagnosis: everything works.");
-    }
+    println!("Diagnosis: {}", diagnosis(internet_ok, dns_ok, website_ok, site));
 }
