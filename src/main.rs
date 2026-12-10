@@ -1,4 +1,5 @@
 use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
+use std::process::ExitCode;
 use std::time::Duration;
 
 const VERSION: &str = "0.3";
@@ -37,13 +38,15 @@ fn print_help() {
     println!("  WEBSITE   the site to check, for example github.com");
     println!("            (default: google.com)");
     println!("  --help    show this text");
+    println!();
+    println!("Exit code: 0 if everything works, 1 if something is broken.");
 }
 
-fn main() {
+fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {
         print_help();
-        return;
+        return ExitCode::SUCCESS;
     }
     let site = args.get(1).map(|s| s.as_str()).unwrap_or("google.com");
 
@@ -76,4 +79,10 @@ fn main() {
 
     println!();
     println!("Diagnosis: {}", diagnosis(internet_ok, dns_ok, website_ok, site));
+
+    if internet_ok && dns_ok && website_ok {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    }
 }
