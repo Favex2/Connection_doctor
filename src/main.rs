@@ -3,7 +3,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 const VERSION: &str = "0.3";
-const DOORS: [&str; 3] = ["1.1.1.1:53", "1.1.1.1:443", "8.8.8.8:53"];
+const TEST_ADDRESSES: [&str; 3] = ["1.1.1.1:53", "1.1.1.1:443", "8.8.8.8:53"];
 
 fn can_connect(address: &SocketAddr) -> bool {
     TcpStream::connect_timeout(address, Duration::from_secs(3)).is_ok()
@@ -52,9 +52,10 @@ fn main() -> ExitCode {
 
     println!("Connection Doctor v{}", VERSION);
 
-    let internet_ok = DOORS
+    let internet_ok = TEST_ADDRESSES
         .iter()
-        .any(|door| can_connect(&door.parse::<SocketAddr>().unwrap()));
+        .filter_map(|text| text.parse::<SocketAddr>().ok())
+        .any(|address| can_connect(&address));
     print_result(
         internet_ok,
         "Connection to the internet works",
