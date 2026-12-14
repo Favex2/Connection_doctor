@@ -1,6 +1,6 @@
 use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
 use std::process::ExitCode;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 const VERSION: &str = "0.3";
 const TEST_ADDRESSES: [&str; 3] = ["1.1.1.1:53", "1.1.1.1:443", "8.8.8.8:53"];
@@ -9,11 +9,12 @@ fn can_connect(address: &SocketAddr) -> bool {
     TcpStream::connect_timeout(address, Duration::from_secs(3)).is_ok()
 }
 
-fn print_result(ok: bool, good: &str, bad: &str) {
+fn print_result(ok: bool, good: &str, bad: &str, start: Instant) {
+    let ms = start.elapsed().as_millis();
     if ok {
-        println!("[OK] {}", good);
+        println!("[OK] {} ({} ms)", good, ms);
     } else {
-        println!("[FAIL] {}", bad);
+        println!("[FAIL] {} ({} ms)", bad, ms);
     }
 }
 
@@ -52,6 +53,7 @@ fn main() -> ExitCode {
 
     println!("Connection Doctor v{}", VERSION);
 
+    let start = Instant::now();
     let internet_ok = TEST_ADDRESSES
         .iter()
         .filter_map(|text| text.parse::<SocketAddr>().ok())
@@ -60,8 +62,10 @@ fn main() -> ExitCode {
         internet_ok,
         "Connection to the internet works",
         "Cannot reach the internet (tried 3 addresses)",
+        start,
     );
 
+    let start = Instant::now();
     let target = format!("{}:443", site);
     let first = target.to_socket_addrs().ok().and_then(|mut list| list.next());
     let dns_ok = first.is_some();
@@ -69,13 +73,16 @@ fn main() -> ExitCode {
         dns_ok,
         &format!("DNS can find {}", site),
         &format!("DNS cannot find {}", site),
+        start,
     );
 
+    let start = Instant::now();
     let website_ok = first.is_some_and(|address| can_connect(&address));
     print_result(
         website_ok,
         &format!("Can connect to {}", site),
         &format!("Cannot connect to {}", site),
+        start,
     );
 
     println!();
