@@ -87,3 +87,31 @@ fn main() -> ExitCode {
         ExitCode::FAILURE
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn everything_works() {
+        assert_eq!(diagnosis(true, true, true, "google.com"), "everything works.");
+    }
+
+    #[test]
+    fn internet_broken() {
+        let text = diagnosis(false, false, false, "google.com");
+        assert!(text.contains("connection to the internet is broken"));
+    }
+
+    #[test]
+    fn dns_broken() {
+        let text = diagnosis(true, false, false, "google.com");
+        assert!(text.contains("DNS does not"));
+    }
+
+    #[test]
+    fn website_blocked() {
+        let text = diagnosis(true, true, false, "github.com");
+        assert!(text.contains("github.com cannot be reached"));
+    }
+}
