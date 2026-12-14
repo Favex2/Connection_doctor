@@ -18,12 +18,21 @@
 <body>
   <h1>Connection Doctor</h1>
   <p class="tagline"><strong>"The Wi-Fi is connected, but nothing loads."</strong> I built Connection Doctor to help figure out why.</p>
-  <p>Connection Doctor is a small command-line tool designed for students using campus o  <p>Connection Doctor is a s simple network checks and gives you a dia  <p>Connection Doctp>
+  <p>Connection Doctor is a small command-line tool designed for students using campus or shared Wi-Fi. It runs three simple network checks and gives you a diagnosis at the end.</p>
 
-                                                                    s not always easy to understand what is         t                                   ected                                                                    s not always easy to understand what is         t  ch                             an lo                                                something that could help tell the difference.</p>
+  <h2>Why I built it</h2>
+  <p>When the internet stops working, it is not always easy to understand what is causing the problem. The Wi-Fi might be connected, but the internet connection itself could be down. Sometimes DNS is the problem, or a particular website cannot be reached.</p>
+  <p>These problems can look very similar in a browser. I wanted to build something that could help tell the difference.</p>
 
-  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h?<  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2s)</  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2</  <h2  <h    <h2 <t  <h2td  <h2  <h2  <h2  <h2  <h2 ddress of a website</td><td>The connection works, but DNS cannot resolve the domain name.</td></tr>
-    <tr><td>3</td><td>Connect to the add    <tr><td>3</td><td>Connect to the add    <tr><td>3</td><td>Connect to the add    <tr><td>3</td><td>Connect to the add    <tr><td>3</td><td>Connect to the a
+  <h2>What it checks</h2>
+  <table>
+    <tr><th>Step</th><th>Check</th><th>What happens if it fails?</th></tr>
+    <tr><td>1</td><td>Connect to a public server (tries three addresses)</td><td>The internet connection may be unavailable.</td></tr>
+    <tr><td>2</td><td>Ask DNS to find the address of a website</td><td>The connection works, but DNS cannot resolve the domain name.</td></tr>
+    <tr><td>3</td><td>Connect to the address returned by DNS</td><td>DNS works, but the website cannot be reached. It could be blocked or unavailable.</td></tr>
+  </table>
+
+  <h2>Example output</h2>
   <pre>Connection Doctor v0.4
 [OK] Connection to the internet works (27 ms)
 [OK] DNS can find google.com (9 ms)
@@ -33,19 +42,17 @@ Diagnosis: everything works.</pre>
   <p>You can check another website with <code>connection_doctor github.com</code>. The tool also returns exit code 0 when everything works and 1 when something is broken, so scripts can use it.</p>
 
   <h2>Something I changed during development</h2>
-  <h2>Something I changed during development</h2>
-ection_doctor github.com</code>. The tool also returns exit code 0 when everything works and 1 when something is broken, so scripts can use it.</p>
-
-d report a problem when there was actually nothing wrong, so I removed it and used a DNS check instead.</p>
+  <p>At first, I also wanted to include a router check. When I tested it on the university network, the router did not respond on ports 80 and 53, even though the internet was working. The check could report a problem when there was actually nothing wrong, so I removed it and used a DNS check instead.</p>
 
   <h2>Known limitations</h2>
   <ul>
     <li>It only performs three checks.</li>
-                                                                                                                                                                                                      t                         de>, b                                      nux binaries myself.</li>
+    <li>A website name that does not exist gets the same diagnosis as a broken DNS server.</li>
+    <li>The Linux binaries are built by a GitHub Action. I developed the project on a Mac and tested it with <code>cargo run</code>, but I have not tested the downloaded Linux binaries myself.</li>
   </ul>
 
   <footer>
-    <a href="https://github.com/Favex2    <a href="https://gitce code on GitHub</a> ·
+    <a href="https://github.com/Favex2/Connection_doctor">Source code on GitHub</a> ·
     <a href="https://github.com/Favex2/Connection_doctor/releases">Releases</a>
   </footer>
 </body>
