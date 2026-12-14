@@ -2,7 +2,7 @@ use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-const VERSION: &str = "0.3";
+const VERSION: &str = "0.4";
 const TEST_ADDRESSES: [&str; 3] = ["1.1.1.1:53", "1.1.1.1:443", "8.8.8.8:53"];
 
 fn can_connect(address: &SocketAddr) -> bool {
