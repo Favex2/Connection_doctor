@@ -4,9 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Connection Doctor</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    h1 { margin-bottom: 0.2rem; }
+    .tagline { font-size: 1.2rem; margin-top: 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #8884; padding: 0.5rem; text-align: left; vertical-align: top; }
+    pre { background: #8882; padding: 1rem; overflow-x: auto; border-radius: 6px; }
+    footer { margin-top: 3rem; font-size: 0.9rem; }
+  </style>
 </head>
 <body>
   <h1>Connection Doctor</h1>
-  <p>A command-line tool that finds out why your Wi-Fi is connected but nothing loads.</p>
+  <p class="tagline"><strong>"The Wi-Fi is connected, but nothing loads."</strong> I built Connection Doctor to help figure out why.</p>
+  <p>Connection Doctor is a small command-line tool designed for students using campus o  <p>Connection Doctor is a s simple network checks and gives you a dia  <p>Connection Doctp>
+
+                                                                    s not always easy to understand what is         t                                   ected                                                                    s not always easy to understand what is         t  ch                             an lo                                                something that could help tell the difference.</p>
+
+  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h?<  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2s)</  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2  <h2</  <h2  <h    <h2 <t  <h2td  <h2  <h2  <h2  <h2  <h2 ddress of a website</td><td>The connection works, but DNS cannot resolve the domain name.</td></tr>
+    <tr><td>3</td><td>Connect to the add    <tr><td>3</td><td>Connect to the add    <tr><td>3</td><td>Connect to the add    <tr><td>3</td><td>Connect to the add    <tr><td>3</td><td>Connect to the a
+  <pre>Connection Doctor v0.4
+[OK] Connection to the internet works (27 ms)
+[OK] DNS can find google.com (9 ms)
+[OK] Can connect to google.com (26 ms)
+
+Diagnosis: everything works.</pre>
+  <p>You can check another website with <code>connection_doctor github.com</code>. The tool also returns exit code 0 when everything works and 1 when something is broken, so scripts can use it.</p>
+
+  <h2>Something I changed during development</h2>
+  <h2>Something I changed during development</h2>
+ection_doctor github.com</code>. The tool also returns exit code 0 when everything works and 1 when something is broken, so scripts can use it.</p>
+
+d report a problem when there was actually nothing wrong, so I removed it and used a DNS check instead.</p>
+
+  <h2>Known limitations</h2>
+  <ul>
+    <li>It only performs three checks.</li>
+                                                                                                                                                                                                      t                         de>, b                                      nux binaries myself.</li>
+  </ul>
+
+  <footer>
+    <a href="https://github.com/Favex2    <a href="https://gitce code on GitHub</a> ·
+    <a href="https://github.com/Favex2/Connection_doctor/releases">Releases</a>
+  </footer>
 </body>
 </html>
